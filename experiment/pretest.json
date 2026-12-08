@@ -1,0 +1,209 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "Why is electrical safety extra important for hospital patient monitors compared to normal computers?",
+      "answers": {
+        "a": "Patient monitors always use higher wall voltage than office computers",
+        "b": "Patient monitors connect wires and sticky ECG pads directly to patients with low skin resistance",
+        "c": "Patient monitors have no plastic insulation inside",
+        "d": "Patient monitors only run on small batteries and never plug into wall power"
+      },
+      "explanations": {
+        "a": "No. Patient monitors use normal AC wall power (110-240 V), just like office computers.",
+        "b": "Correct! Wet ECG gel and hospital tubes lower skin resistance, making the patient more sensitive to small currents.",
+        "c": "No. Medical monitors use strong safety insulation layers inside.",
+        "d": "No. Monitors often have backup batteries, but they normally plug into AC wall power."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is 'leakage current' in a patient monitor?",
+      "answers": {
+        "a": "Normal current used to charge the monitor battery",
+        "b": "High energy shock sent by a defibrillator",
+        "c": "Small unwanted current leaking across insulation or stray capacitance to ground, body, or patient leads",
+        "d": "Current that lights up the display screen"
+      },
+      "explanations": {
+        "a": "No. Battery charging current is normal working current.",
+        "b": "No. A defibrillator shock is an intentional medical pulse.",
+        "c": "Correct! Leakage current is small unwanted current that leaks through insulation or capacitance even without a short circuit.",
+        "d": "No. Screen backlight current is normal load current."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which shock happens when tiny microampere (uA) current reaches the heart directly through an internal hospital tube or wire?",
+      "answers": {
+        "a": "Macroshock",
+        "b": "Microshock",
+        "c": "Static spark",
+        "d": "Voltage surge"
+      },
+      "explanations": {
+        "a": "No. Macroshock enters from outside the skin.",
+        "b": "Correct! Microshock skips the skin and goes straight to the heart, so even tiny microampere currents are dangerous.",
+        "c": "No. Static discharge is a quick surface spark.",
+        "d": "No. A voltage surge is a sudden power-line spike."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "In the formula Ic = 2 * pi * f * C * V, what happens to capacitive leakage current if wall voltage V doubles?",
+      "answers": {
+        "a": "It becomes half",
+        "b": "It stays the same",
+        "c": "It doubles too",
+        "d": "It becomes zero"
+      },
+      "explanations": {
+        "a": "No. Current increases when voltage increases.",
+        "b": "No. Higher voltage pushes more capacitive leakage current.",
+        "c": "Correct! Ic is directly proportional to V, so doubling V doubles the leakage current.",
+        "d": "No. Current is zero only when V = 0 or C = 0."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which wire safely carries leakage current from a metal monitor body back to earth?",
+      "answers": {
+        "a": "Neutral wire only",
+        "b": "Protective Earth (Ground / PE) wire",
+        "c": "ECG chest lead wire",
+        "d": "Screen video cable"
+      },
+      "explanations": {
+        "a": "No. Neutral carries normal circuit return current, not safety ground.",
+        "b": "Correct! The Protective Earth (ground) wire gives stray current a safe low-resistance path to earth.",
+        "c": "No. Patient ECG wires must never be used as ground wires.",
+        "d": "No. Video cables only carry display signals."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What does 'Earth Leakage Current' mean?",
+      "answers": {
+        "a": "Current flowing from the monitor's power circuit down the ground (PE) wire to earth",
+        "b": "Current flowing between two ECG stickers on the chest",
+        "c": "Wi-Fi signal inside the ICU room",
+        "d": "Battery current inside a small digital thermometer"
+      },
+      "explanations": {
+        "a": "Correct! Earth leakage current flows down the protective earth (ground) wire.",
+        "b": "No. Current between patient pads is patient auxiliary current.",
+        "c": "No. Wireless radio waves are not AC earth leakage.",
+        "d": "No. An unplugged battery thermometer has no AC ground wire."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why does breaking the ground wire ('Open Earth') make Enclosure Leakage Current risky?",
+      "answers": {
+        "a": "Because the monitor screen becomes too bright",
+        "b": "Because stray current can no longer escape through the ground wire and instead flows through a person touching the monitor",
+        "c": "Because wall frequency changes to 500 Hz",
+        "d": "Because ECG pads turn AC power into high voltage"
+      },
+      "explanations": {
+        "a": "No. Screen brightness does not cause enclosure shock.",
+        "b": "Correct! Without a ground wire, stray current on the metal body flows through anyone who touches it to earth.",
+        "c": "No. Wall frequency stays 50 Hz or 60 Hz.",
+        "d": "No. ECG pads only read tiny heart signals."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What does a Medical Isolation Transformer do?",
+      "answers": {
+        "a": "Raises wall voltage to 1000 V",
+        "b": "Passes AC power using magnetic coils while separating the output from direct earth ground",
+        "c": "Changes smooth AC into a square wave",
+        "d": "Removes the need for wire insulation"
+      },
+      "explanations": {
+        "a": "No. It usually keeps the same 1:1 voltage level.",
+        "b": "Correct! Magnetic coupling removes direct connection to wall earth, helping prevent shock loops.",
+        "c": "No. It passes normal sine-wave AC power.",
+        "d": "No. Good cable insulation is still needed."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which patient lead type has the highest floating isolation for direct heart connections?",
+      "answers": {
+        "a": "Type B (non-floating)",
+        "b": "Type BF (Body Floating)",
+        "c": "Type CF (Cardiac Floating)",
+        "d": "Uninsulated Type"
+      },
+      "explanations": {
+        "a": "No. Type B is not made for direct heart connections.",
+        "b": "No. Type BF is floating for body surface contact.",
+        "c": "Correct! Type CF ('Cardiac Floating') provides the highest isolation for direct heart safety.",
+        "d": "No. Uninsulated connections are unsafe."
+      },
+      "correctAnswer": "c",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What keeps resistive leakage current (I_R = V / R_ins) very small?",
+      "answers": {
+        "a": "Water or moisture inside the circuit board",
+        "b": "Clean, strong insulation with very high resistance (R_ins)",
+        "c": "Cracked plastic on the power cord",
+        "d": "Raising the wall voltage"
+      },
+      "explanations": {
+        "a": "No. Moisture lowers resistance and increases leakage.",
+        "b": "Correct! High insulation resistance R_ins stops current from leaking through.",
+        "c": "No. Cracked plastic makes leakage worse.",
+        "d": "No. Higher voltage increases current."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "In an Electrical Safety Analyzer, what does the measuring network represent?",
+      "answers": {
+        "a": "A safe electronic model of human body resistance",
+        "b": "A defibrillator capacitor",
+        "c": "An air pump for blood pressure cuffs",
+        "d": "A wireless ECG antenna"
+      },
+      "explanations": {
+        "a": "Correct! The analyzer uses a standard body-impedance model to measure leakage current safely.",
+        "b": "No. That belongs to a defibrillator.",
+        "c": "No. Blood pressure cuffs use an air pump inside the monitor.",
+        "d": "No. Analyzers measure electrical safety, not radio signals."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What important safety rule must you remember about this 3D Virtual Lab?",
+      "answers": {
+        "a": "This website can certify real hospital monitors as safe",
+        "b": "All numbers here are learning examples only—never connect real mains power or test real devices with it",
+        "c": "You should plug bare 230 V wires into your laptop",
+        "d": "Real hospitals do not need calibrated test meters anymore"
+      },
+      "explanations": {
+        "a": "No. Software simulations cannot test or certify real medical machines.",
+        "b": "Correct! This is an educational 3D simulation only; real testing needs calibrated tools and trained engineers.",
+        "c": "No! That is very dangerous—never touch or connect live mains wires.",
+        "d": "No. Trained staff and calibrated analyzers are always required in real hospitals."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    }
+  ]
+}

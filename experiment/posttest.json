@@ -1,0 +1,209 @@
+{
+  "version": 2.0,
+  "questions": [
+    {
+      "question": "In the Enclosure Leakage test, what happened when you changed Ground Connection to 'Open Earth'?",
+      "answers": {
+        "a": "Enclosure leakage dropped to zero",
+        "b": "Enclosure leakage jumped much higher because current could no longer escape through the ground wire",
+        "c": "The patient heart rate doubled",
+        "d": "The isolation transformer raised voltage to 400 V"
+      },
+      "explanations": {
+        "a": "No. When the ground wire breaks, stray current stays on the metal body and flows through the test probe.",
+        "b": "Correct! Without a connected ground wire, chassis current has no safe escape path and passes through anyone touching it.",
+        "c": "No. Ground wire status does not change the patient's heart rate.",
+        "d": "No. An isolation transformer does not boost voltage to 400 V."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which formula gives the capacitive leakage current at voltage V, frequency f, and stray capacitance C_stray?",
+      "answers": {
+        "a": "I_C = V / (2 * pi * f * C_stray)",
+        "b": "I_C = 2 * pi * f * C_stray * V",
+        "c": "I_C = C_stray / (f * V)",
+        "d": "I_C = 2 * pi * C_stray / V"
+      },
+      "explanations": {
+        "a": "No. Capacitive current increases with f, C, and V.",
+        "b": "Correct! Capacitive current equals 2 * pi * f * C_stray * V.",
+        "c": "No. That formula does not give current in amperes.",
+        "d": "No. Voltage V and frequency f belong in the numerator."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "If you switch frequency from 50 Hz to 60 Hz at the same voltage, what happens to capacitive leakage current?",
+      "answers": {
+        "a": "60 Hz gives slightly higher capacitive leakage than 50 Hz",
+        "b": "50 Hz is twice as large as 60 Hz",
+        "c": "Frequency makes no difference",
+        "d": "60 Hz makes leakage zero"
+      },
+      "explanations": {
+        "a": "Correct! Since Ic = 2 * pi * f * C * V, raising frequency from 50 Hz to 60 Hz increases capacitive current.",
+        "b": "No. Higher frequency increases capacitive current.",
+        "c": "No. Frequency directly affects capacitive coupling.",
+        "d": "No. 60 Hz AC still causes capacitive leakage."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What keeps the ECG chest wires 'floating' (isolated from wall ground) inside a patient monitor?",
+      "answers": {
+        "a": "Connecting ECG wires directly to the wall live pin",
+        "b": "An isolated power converter plus optical or magnetic signal isolators",
+        "c": "A regular fuse between two ECG pads",
+        "d": "A metal cooling fan"
+      },
+      "explanations": {
+        "a": "No! That would be extremely dangerous.",
+        "b": "Correct! Isolated power and optical/magnetic barriers separate the patient circuit from wall power.",
+        "c": "No. Fuses only stop large overloads, not tiny microampere leakage.",
+        "d": "No. Fans cool the device and do not isolate ECG signals."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why does turning ON the Medical Isolation Transformer reduce fault current to ground?",
+      "answers": {
+        "a": "It turns the monitor screen off",
+        "b": "It removes the direct wire link to wall earth so a single touch cannot complete a strong ground loop",
+        "c": "It makes the patient's skin infinitely thick",
+        "d": "It shorts live and neutral wires together"
+      },
+      "explanations": {
+        "a": "No. The monitor stays powered and works normally.",
+        "b": "Correct! Without a direct earth reference, single-point contact cannot drive a large earth-referenced fault current.",
+        "c": "No. Isolation works inside the power unit, not on the skin.",
+        "d": "No. Shorting live and neutral would blow a fuse."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What path is tested in the Patient Leakage Current simulation?",
+      "answers": {
+        "a": "Current flowing from the ECG patient pads through a simulated patient body to earth",
+        "b": "Current inside the building wall switch only",
+        "c": "Air blowing out of the monitor fan",
+        "d": "Battery current when the power cord is unplugged"
+      },
+      "explanations": {
+        "a": "Correct! Patient leakage checks how much unwanted current could flow from ECG leads through the patient to ground.",
+        "b": "No. Wall switch current is building wiring, not patient leakage.",
+        "c": "No. Fan airflow is for cooling.",
+        "d": "No. An unplugged monitor has no AC mains leakage."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "How does Double Insulation (Class II) protect users differently from Class I grounding?",
+      "answers": {
+        "a": "Class II uses a thicker metal ground pin",
+        "b": "Class II uses two separate layers of insulation instead of relying on a ground wire",
+        "c": "Class II leaves metal parts bare",
+        "d": "Class II never uses plastic covers"
+      },
+      "explanations": {
+        "a": "No. Class II protects through two insulation layers rather than a protective earth wire.",
+        "b": "Correct! Double or reinforced insulation gives two independent safety barriers.",
+        "c": "No. Bare live metal is unsafe.",
+        "d": "No. Strong plastic cases often provide part of double insulation."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "If a ground wire becomes loose or rusty (high ground resistance R_PE), what happens during a fault?",
+      "answers": {
+        "a": "Touch voltage (V_touch = I_fault * R_PE) on the monitor body increases",
+        "b": "Touch voltage drops to zero",
+        "c": "Wire insulation automatically becomes stronger",
+        "d": "Capacitive leakage disappears"
+      },
+      "explanations": {
+        "a": "Correct! By Ohm's law, higher ground resistance R_PE creates a higher voltage on the metal enclosure during a fault.",
+        "b": "No. Only very low ground resistance keeps touch voltage near zero.",
+        "c": "No. A rusty ground wire does not improve insulation.",
+        "d": "No. Capacitive leakage still exists whenever AC voltage is on."
+      },
+      "correctAnswer": "a",
+      "difficulty": "advanced"
+    },
+    {
+      "question": "Why do hospitals use a Medical Electrical Safety Analyzer instead of only a normal home multimeter?",
+      "answers": {
+        "a": "Home multimeters cannot read AC volts",
+        "b": "Safety analyzers have a built-in human-body impedance circuit and safe fault switches (like Open Earth)",
+        "c": "Safety analyzers automatically repair broken ECG cables",
+        "d": "Home multimeters always show zero"
+      },
+      "explanations": {
+        "a": "No. Multimeters read AC volts, but lack the body-impedance test network.",
+        "b": "Correct! Analyzers safely simulate human body impedance and test conditions like Open Earth.",
+        "c": "No. Technicians must repair or replace damaged cables.",
+        "d": "No. Ordinary multimeters do not match human tissue frequency response."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What happens to total leakage current if the monitor's insulation gets weak or wet (low R_ins)?",
+      "answers": {
+        "a": "Resistive leakage (V / R_ins) goes up, so total leakage increases",
+        "b": "Resistive leakage drops to zero",
+        "c": "Only the screen color changes",
+        "d": "Leakage current becomes negative"
+      },
+      "explanations": {
+        "a": "Correct! Lower insulation resistance R_ins lets more resistive current leak through.",
+        "b": "No. Lower resistance increases current.",
+        "c": "No. Weak insulation increases electrical leakage, not screen colors.",
+        "d": "No. RMS current size is always zero or positive."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Why should you write down input settings in the Observation Table alongside each reading?",
+      "answers": {
+        "a": "Because leakage values depend on voltage, frequency, ground, and isolation settings—without them the number has no context",
+        "b": "Because engineers never write units like uA",
+        "c": "So you don't have to learn the theory",
+        "d": "Because voltage and ground never change leakage readings"
+      },
+      "explanations": {
+        "a": "Correct! Recording all settings lets you compare Normal vs. Fault conditions clearly.",
+        "b": "No. Units like uA and MOhm are always required in engineering.",
+        "c": "No. Observations support and confirm theory.",
+        "d": "No. Voltage and ground status strongly change leakage values."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "If a real hospital patient monitor has a damaged plug or suspected leakage problem, what is the right action?",
+      "answers": {
+        "a": "Use this online simulator to approve it for patients",
+        "b": "Take it out of use right away and have trained biomedical staff test it with calibrated safety tools",
+        "c": "Cut off the ground pin from the plug",
+        "d": "Test it by touching the metal box while a patient is connected"
+      },
+      "explanations": {
+        "a": "No. A web simulator can never approve real hospital equipment.",
+        "b": "Correct! Remove faulty devices from service and let trained engineers test them with calibrated analyzers.",
+        "c": "No! Removing the ground pin is very dangerous.",
+        "d": "No! Never put a patient or person at shock risk."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    }
+  ]
+}

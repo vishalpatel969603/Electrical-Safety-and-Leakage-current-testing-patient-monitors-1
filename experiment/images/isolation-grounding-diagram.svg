@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 370" width="880" height="370">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071124"/>
+      <stop offset="100%" stop-color="#0b1d3d"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="370" rx="16" fill="url(#bg2)" stroke="#1e40af" stroke-width="2"/>
+  <text x="440" y="34" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">
+    Defense-in-Depth: Isolation Transformer, Grounding &amp; Floating Front-End
+  </text>
+
+  <!-- Stage 1: Isolation Transformer -->
+  <rect x="40" y="80" width="230" height="220" rx="12" fill="#10254a" stroke="#3b82f6" stroke-width="2"/>
+  <text x="155" y="110" text-anchor="middle" fill="#93c5fd" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Medical Isolation Transformer</text>
+  <path d="M 105 145 C 120 145, 120 165, 105 165 C 120 165, 120 185, 105 185 C 120 185, 120 205, 105 205 C 120 205, 120 225, 105 225" fill="none" stroke="#fbbf24" stroke-width="3"/>
+  <line x1="145" y1="140" x2="145" y2="230" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="155" y1="140" x2="155" y2="230" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M 195 145 C 180 145, 180 165, 195 165 C 180 165, 180 185, 195 185 C 180 185, 180 205, 195 205 C 180 205, 180 225, 195 225" fill="none" stroke="#22d3ee" stroke-width="3"/>
+  <text x="155" y="255" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11">Magnetic Coupling (1:1)</text>
+  <text x="155" y="275" text-anchor="middle" fill="#67e8f9" font-family="Segoe UI, sans-serif" font-size="11">Removes Earth Reference</text>
+
+  <!-- Connection -->
+  <line x1="270" y1="185" x2="335" y2="185" stroke="#22d3ee" stroke-width="3"/>
+
+  <!-- Stage 2: Monitor Insulation & PE -->
+  <rect x="335" y="80" width="245" height="220" rx="12" fill="#0f2344" stroke="#34d399" stroke-width="2"/>
+  <text x="457" y="110" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Insulation &amp; Protective Earth</text>
+  <rect x="360" y="135" width="195" height="65" rx="8" fill="#13335e" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="457" y="162" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Basic / Double Insulation</text>
+  <text x="457" y="182" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">High R_ins, Low C_stray</text>
+
+  <rect x="360" y="218" width="195" height="62" rx="8" fill="#0c2f2d" stroke="#34d399" stroke-width="1.5"/>
+  <text x="457" y="244" text-anchor="middle" fill="#a7f3d0" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Protective Earth (PE Bond)</text>
+  <text x="457" y="264" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, sans-serif" font-size="11">Low R_PE Shunts Chassis Fault</text>
+
+  <!-- Connection -->
+  <line x1="580" y1="185" x2="635" y2="185" stroke="#00d4ff" stroke-width="3" stroke-dasharray="6 4"/>
+
+  <!-- Stage 3: Patient Isolation -->
+  <rect x="635" y="80" width="205" height="220" rx="12" fill="#132c48" stroke="#00d4ff" stroke-width="2"/>
+  <text x="737" y="110" text-anchor="middle" fill="#67e8f9" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Patient Front-End Barrier</text>
+  <rect x="660" y="138" width="155" height="58" rx="8" fill="#0c3a52" stroke="#22d3ee" stroke-width="1.5"/>
+  <text x="737" y="163" text-anchor="middle" fill="#e0f2fe" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Optical / Digital Isolator</text>
+  <text x="737" y="182" text-anchor="middle" fill="#a5f3fc" font-family="Segoe UI, sans-serif" font-size="10">Isolated DC-DC Supply</text>
+  <rect x="660" y="215" width="155" height="65" rx="8" fill="#1e293b" stroke="#fb7185" stroke-width="1.5"/>
+  <text x="737" y="242" text-anchor="middle" fill="#fecdd3" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">Floating ECG Leads</text>
+  <text x="737" y="262" text-anchor="middle" fill="#fda4af" font-family="Segoe UI, sans-serif" font-size="10">Microshock Protection</text>
+
+  <text x="440" y="340" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">
+    Educational diagram illustrating isolation &amp; grounding concepts — not a certified compliance schematic.
+  </text>
+</svg>

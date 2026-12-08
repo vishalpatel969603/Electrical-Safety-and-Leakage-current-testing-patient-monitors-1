@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electrical Safety and Leakage Current Testing in Patient Monitors | Virtual Labs</title>
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+  <!-- Virtual Labs Official Style Top Header with Orange Accent Line -->
+  <header class="vl-topbar">
+    <div class="vl-topbar-left">
+      <button class="vl-hamburger" id="mobileMenuBtn" type="button" aria-label="Toggle Navigation Sidebar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <div class="vl-logo">
+        <div class="vl-logo-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M9 3h6"/>
+            <path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 19.5h9.6a2 2 0 0 0 1.7-3L14 9V3"/>
+            <path d="M8 14h8"/>
+          </svg>
+        </div>
+        <div class="vl-logo-text">
+          <strong>Virtual Labs</strong>
+          <span>Biomedical Engineering PH3 Simulation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vl-topbar-right">
+      <div class="vl-stars" id="topStarsBtn" title="Rate this experiment">&#9734;&#9734;&#9734;&#9734;&#9734;</div>
+      <button class="vl-pill-btn" id="rateMeBtn" type="button">Rate Me</button>
+      <button class="vl-pill-btn" id="reportBugBtn" type="button">Report a Bug</button>
+    </div>
+  </header>
+
+  <!-- Breadcrumb & Inline Progress Strip -->
+  <div class="vl-breadcrumb-bar">
+    <nav class="vl-breadcrumbs" aria-label="Breadcrumb">
+      <a href="#aim" data-jump="aim">Biomedical Engineering</a>
+      <span class="sep">&gt;</span>
+      <a href="#theory" data-jump="theory">Medical Equipment Safety Lab</a>
+      <span class="sep">&gt;</span>
+      <a href="#simulation" data-jump="simulation">Experiments</a>
+    </nav>
+    <div class="vl-progress-inline">
+      <span id="progressLabel">Progress:</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <strong id="progressPercent" style="color:var(--vl-blue);">8%</strong>
+    </div>
+  </div>
+
+  <!-- Two-Column Virtual Labs Body -->
+  <div class="app-shell" id="appShell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Experiment Sections">
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-section="aim">
+          <span class="nav-label">Aim</span>
+          <span class="nav-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="nav-item" data-section="theory">
+          <span class="nav-label">Theory</span>
+          <span class="nav-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="nav-item" data-section="pretest">
+          <span class="nav-label">Pretest</span>
+          <span class="nav-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="nav-item" data-section="procedure">
+          <span class="nav-label">Procedure</span>
+          <span class="nav-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="nav-item" data-section="simulation">
+          <span class="nav-label">Simulation</span>
+          <span class="nav-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="nav-item" data-section="posttest">
+          <span class="nav-label">Posttest</span>
+          <span class="nav-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="nav-item" data-section="references">
+          <span class="nav-label">References</span>
+          <span class="nav-check" aria-hidden="true">&#10003;</span>
+        </button>
+        <button class="nav-item" data-section="feedback">
+          <span class="nav-label">Feedback</span>
+          <span class="nav-check" aria-hidden="true">&#10003;</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-badge-btn" id="openDisclaimerBtn" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          Safety Disclaimer
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Right Content -->
+    <div class="main-area">
+      <main class="content-wrap">
+        <!-- Centered Blue Experiment Title matching Virtual Labs UI -->
+        <div class="exp-title-banner">
+          <h1 class="exp-title">Electrical Safety and Leakage Current Testing in Patient Monitors</h1>
+        </div>
+
+        <!-- 1. AIM SECTION -->
+        <section id="sec-aim" class="section-panel active">
+          <div class="aim-only-box">
+            <p class="aim-only-text">Electrical Safety and Leakage Current Testing in Patient Monitors</p>
+          </div>
+        </section>
+
+        <!-- 2. THEORY SECTION -->
+        <section id="sec-theory" class="section-panel">
+          <div class="section-header">
+            <h2>Theory <span class="section-pill">Simple Concept Guide</span></h2>
+            <button class="btn btn-primary" type="button" data-jump="pretest">Next: Pretest &rarr;</button>
+          </div>
+
+          <div class="card">
+            <h3>1. What is a Patient Monitor &amp; Why is Electrical Safety Needed?</h3>
+            <p>A <strong>Patient Monitor</strong> is a hospital machine that checks a patient's vital signs—such as heart beat (ECG), blood oxygen (SpO<sub>2</sub>), blood pressure (NIBP), and body temperature—all day and night.</p>
+            <p>Because the monitor plugs into wall AC power (110&ndash;240 V) and touches the patient's body with sticky wet ECG pads, even a tiny unwanted electric current can be harmful. That is why medical monitors need strong electrical safety protection.</p>
+            <div class="grid-2">
+              <div class="aim-card">
+                <h4>Macroshock (Outer Skin Shock)</h4>
+                <p>Electric current enters from outside the skin (for example, touching a metal body with a loose wire). Dry skin blocks part of the current, so danger usually starts in the <strong>milliampere (mA)</strong> range.</p>
+              </div>
+              <div class="aim-card">
+                <h4>Microshock (Direct Heart Shock)</h4>
+                <p>Current goes straight to the heart through a thin hospital tube or wire inside the body, skipping the skin. Even tiny <strong>microampere (&mu;A)</strong> currents can disturb the heart beat.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. What is Leakage Current?</h3>
+            <p><strong>Leakage current</strong> is a small, unwanted electric current that leaks out of power wires inside a device toward the metal body, the ground wire, or patient wires—even when nothing is broken or short-circuited.</p>
+            <div class="formula-box">
+              I_C = 2 * &pi; * f * C_stray * V_mains &nbsp;&nbsp;|&nbsp;&nbsp; I_R = V_mains / R_ins &nbsp;&nbsp;|&nbsp;&nbsp; I_leak = &radic;(I_C&sup2; + I_R&sup2;)
+            </div>
+            <p><em>Important Note:</em> All numbers shown in this simulator are <strong>simple learning examples</strong>, not official hospital safety pass/fail limits.</p>
+
+            <div class="diagram-figure">
+              <img src="./images/leakage-paths-diagram.svg" alt="Diagram showing Earth, Enclosure, and Patient Leakage Current paths in a patient monitor">
+              <div class="diagram-caption">Figure 1: Simple diagram showing how Earth, Enclosure, and Patient leakage currents flow.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>3. Main Types of Leakage Current &amp; Safety Protection</h3>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Type / Safety Part</th>
+                    <th>Where Current Flows</th>
+                    <th>Easy Explanation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Earth Leakage Current</strong></td>
+                    <td>Power circuit &rarr; Green/Yellow Ground (PE) wire &rarr; Earth</td>
+                    <td>This current safely goes back through the ground pin when the ground wire is connected properly.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Enclosure (Body) Leakage</strong></td>
+                    <td>Outer metal box of monitor &rarr; Person touching it &rarr; Earth</td>
+                    <td>Stays very low if the ground wire is connected. Jumps up if the ground wire breaks!</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Patient Leakage Current</strong></td>
+                    <td>ECG wires on chest &rarr; Patient body &rarr; Earth</td>
+                    <td>Kept very small by an internal isolation barrier inside the monitor (Type BF / CF).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Electrical Isolation</strong></td>
+                    <td>Isolation Transformer + Optical/Digital ECG Barrier</td>
+                    <td>Breaks the direct wire link to ground so current cannot easily form a loop through the patient.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Insulation &amp; Grounding</strong></td>
+                    <td>Plastic coating / insulation + Ground wire bond</td>
+                    <td>Good insulation stops current from leaking, and a strong ground wire safely carries fault current away.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="diagram-figure">
+              <img src="./images/isolation-grounding-diagram.svg" alt="Diagram showing Isolation Transformer, Grounding, and Floating Front-End">
+              <div class="diagram-caption">Figure 2: Three layers of protection: Isolation Transformer, Ground Wire, and Floating ECG Circuit.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. PRETEST SECTION -->
+        <section id="sec-pretest" class="section-panel">
+          <div class="section-header">
+            <h2>Pretest <span class="section-pill">12 Questions</span></h2>
+            <button class="btn btn-primary" type="button" data-jump="procedure">Next: Procedure &rarr;</button>
+          </div>
+          <div id="pretestContainer"></div>
+        </section>
+
+        <!-- 4. PROCEDURE SECTION -->
+        <section id="sec-procedure" class="section-panel">
+          <div class="section-header">
+            <h2>Procedure <span class="section-pill">10 Easy Steps</span></h2>
+            <button class="btn btn-cyan" type="button" data-jump="simulation">Open 3D Simulation &rarr;</button>
+          </div>
+
+          <div class="card">
+            <h3>Follow These Steps to Do the Experiment</h3>
+            <div class="step-list">
+              <div class="step-card"><div class="step-badge">1</div><div><strong>Open the virtual lab:</strong> Read the Aim, Theory, and Safety Disclaimer, then complete the Pretest.</div></div>
+              <div class="step-card"><div class="step-badge">2</div><div><strong>See the 3D lab items:</strong> Rotate and zoom the 3D table. Click the Patient Monitor, ECG Screen, ECG Pads, Isolation Transformer, Safety Analyzer, and Ground Box to learn what each part does.</div></div>
+              <div class="step-card"><div class="step-badge">3</div><div><strong>Understand the wiring:</strong> Notice how wall power goes through the isolation transformer to the monitor, and how the green ground wire connects the monitor body to earth.</div></div>
+              <div class="step-card"><div class="step-badge">4</div><div><strong>Pick a test mode:</strong> Choose any of the 5 simulation modes (Earth, Enclosure, Patient, Isolation, or Grounding &amp; Insulation).</div></div>
+              <div class="step-card"><div class="step-badge">5</div><div><strong>Set the test values:</strong> Choose input voltage, frequency (50 or 60 Hz), condition (Normal or Fault), and ground status (Connected or Open).</div></div>
+              <div class="step-card"><div class="step-badge">6</div><div><strong>Start the simulation:</strong> Click the <strong>Start Simulation</strong> button.</div></div>
+              <div class="step-card"><div class="step-badge">7</div><div><strong>Watch the 3D animation:</strong> See the glowing current dots move along the active path and watch the live ECG screen and graph update.</div></div>
+              <div class="step-card"><div class="step-badge">8</div><div><strong>Read the result:</strong> Check the simulated current value (&mu;A), status badge, and simple explanation below the graph.</div></div>
+              <div class="step-card"><div class="step-badge">9</div><div><strong>Save your observation:</strong> Write a short note and click <strong>Add to Observation Table</strong>. Try both Connected and Open Ground to compare!</div></div>
+              <div class="step-card"><div class="step-badge">10</div><div><strong>Finish the lab:</strong> Complete the <strong>Posttest</strong> quiz and submit the <strong>Feedback</strong> form.</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. SIMULATION SECTION -->
+        <section id="sec-simulation" class="section-panel">
+          <div class="disclaimer-banner" role="note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" style="flex-shrink:0;margin-top:2px;">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <div>
+              <strong>Educational Simulation Disclaimer:</strong> This application is an educational 3D simulation. It does not measure real electrical leakage current, connect to medical equipment, certify patient monitors, or establish compliance with medical electrical safety standards. Actual testing requires appropriate calibrated test equipment, applicable standards, and trained personnel. Never connect experimental or non-certified circuits directly to mains power or a human subject.
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2>Simulation <span class="section-pill">Interactive 3D Biomedical Workbench</span></h2>
+            <button class="btn btn-primary" type="button" data-jump="posttest">Next: Posttest &rarr;</button>
+          </div>
+
+          <div class="mode-tabs" id="modeTabs" role="tablist" aria-label="Testing Modes">
+            <button class="mode-tab active" data-mode="earth">1. Earth Leakage</button>
+            <button class="mode-tab" data-mode="enclosure">2. Enclosure Leakage</button>
+            <button class="mode-tab" data-mode="patient">3. Patient Leakage</button>
+            <button class="mode-tab" data-mode="isolation">4. Electrical Isolation</button>
+            <button class="mode-tab" data-mode="grounding">5. Grounding &amp; Insulation</button>
+          </div>
+
+          <div class="mode-intro-banner" id="modeIntroBanner">
+            <div>
+              <strong id="modeIntroTitle" style="color:var(--vl-navy);">Earth Leakage Current Simulation</strong>
+              <p id="modeIntroText" style="margin:3px 0 0;font-size:0.86rem;color:#334155;">
+                Simulates unintended AC leakage current flowing from the Patient Monitor power stage through the Protective Earth (PE) conductor.
+              </p>
+            </div>
+            <span class="section-pill" id="modeRequiredBadge">Focus: PE Conductor Path</span>
+          </div>
+
+          <div class="sim-layout">
+            <div>
+              <div class="viewport-card">
+                <div class="viewport-toolbar">
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    <button class="btn btn-outline btn-sm" id="camZoomInBtn" type="button">Zoom +</button>
+                    <button class="btn btn-outline btn-sm" id="camZoomOutBtn" type="button">Zoom &minus;</button>
+                    <button class="btn btn-outline btn-sm" id="camResetBtn" type="button">Reset View</button>
+                    <button class="btn btn-outline btn-sm" id="camFocusPatientBtn" type="button">Patient Leads</button>
+                    <button class="btn btn-outline btn-sm" id="camFocusAnalyzerBtn" type="button">Analyzer</button>
+                  </div>
+                  <div style="font-size:0.76rem;color:#cbd5e1;">
+                    Drag: Rotate &bull; Scroll: Zoom &bull; Click 3D Objects
+                  </div>
+                </div>
+
+                <div class="viewport-stage" id="viewportStage">
+                  <canvas id="lab3dCanvas" aria-label="Interactive 3D Biomedical Laboratory"></canvas>
+
+                  <div class="hud-overlay-top">
+                    <div class="hud-pill">
+                      <span class="status-dot" id="simStatusDot"></span>
+                      <span id="simStatusText">Ready &mdash; Idle</span>
+                    </div>
+                    <div class="hud-pill">
+                      <span>Active Path:</span>
+                      <strong id="hudPathLabel" style="color:var(--vl-cyan-bright);">Protective Earth (PE)</strong>
+                    </div>
+                  </div>
+
+                  <div class="component-inspector" id="componentInspector">
+                    <div>
+                      <strong id="inspectorTitle">Click any 3D lab component to inspect</strong>
+                      <p id="inspectorDesc">Patient Monitor, ECG Electrodes, Isolation Transformer, Safety Analyzer, and Protective Ground Bus are interactive.</p>
+                    </div>
+                    <span class="section-pill" id="inspectorTag">3D Inspector</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="telemetry-grid">
+                <div class="metric-box">
+                  <div class="metric-label" id="metricPrimaryLabel">Simulated Leakage Current</div>
+                  <div class="metric-value" id="metricPrimaryValue">0.0 &mu;A</div>
+                  <div class="metric-sub">Educational simulated example</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label" id="metricSecondaryLabel">Peak / Secondary Metric</div>
+                  <div class="metric-value" id="metricSecondaryValue" style="color:#a5f3fc;">0.0 &mu;A</div>
+                  <div class="metric-sub" id="metricSecondarySub">PE Resistance: 0.12 &Omega;</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-label">Educational Result Status</div>
+                  <div style="margin-top:8px;">
+                    <span class="result-badge normal" id="resultBadge">Awaiting Simulation</span>
+                  </div>
+                  <div class="metric-sub" id="resultSubLabel" style="margin-top:8px;">Not a compliance certification</div>
+                </div>
+              </div>
+
+              <div class="chart-panel">
+                <canvas id="telemetryChart" aria-label="Real-time Simulated Leakage Current Chart"></canvas>
+              </div>
+
+              <div class="interpretation-card">
+                <h4 style="margin-top:0;">Simple Result Explanation</h4>
+                <p id="resultInterpretation" style="margin:0;color:#1e293b;font-size:1.05rem;">
+                  Choose a test mode, check your input values, and click <strong>Start Simulation</strong> to watch the 3D current path and read the simple explanation here.
+                </p>
+              </div>
+            </div>
+
+            <div class="controls-card">
+              <h3 style="margin-bottom:12px;">Simulation Control Panel</h3>
+
+              <div class="validation-box" id="validationBox" role="alert"></div>
+
+              <div class="form-group">
+                <label class="form-label-row" for="testTypeSelect">
+                  <span>Test Type</span>
+                  <span class="form-value-tag">5 Modes</span>
+                </label>
+                <select class="form-control" id="testTypeSelect">
+                  <option value="earth">1. Earth Leakage Current Simulation</option>
+                  <option value="enclosure">2. Enclosure Leakage Current Simulation</option>
+                  <option value="patient">3. Patient Leakage Current Simulation</option>
+                  <option value="isolation">4. Electrical Isolation Simulation</option>
+                  <option value="grounding">5. Grounding &amp; Insulation Concept Simulation</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label-row" for="voltageInput">
+                  <span>Simulated Input Voltage (V)</span>
+                  <span class="form-value-tag" id="voltageTag">230 V</span>
+                </label>
+                <input type="number" class="form-control" id="voltageInput" min="100" max="250" step="1" value="230">
+                <input type="range" class="range-slider" id="voltageSlider" min="100" max="250" step="1" value="230">
+              </div>
+
+              <div class="input-inline-row">
+                <div class="form-group">
+                  <label class="form-label-row" for="frequencySelect">
+                    <span>Frequency (Hz)</span>
+                  </label>
+                  <select class="form-control" id="frequencySelect">
+                    <option value="50">50 Hz (Standard)</option>
+                    <option value="60">60 Hz (Standard)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label-row" for="conditionSelect">
+                    <span>Test Condition</span>
+                  </label>
+                  <select class="form-control" id="conditionSelect">
+                    <option value="normal">Normal Condition</option>
+                    <option value="single_fault">Single Fault (Simulated)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="input-inline-row">
+                <div class="form-group">
+                  <label class="form-label-row" for="groundSelect">
+                    <span>Ground Connection</span>
+                  </label>
+                  <select class="form-control" id="groundSelect">
+                    <option value="connected">Connected (Intact PE)</option>
+                    <option value="open">Open Earth (Broken PE)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label-row" for="isolationSelect">
+                    <span>Isolation Barrier</span>
+                  </label>
+                  <select class="form-control" id="isolationSelect">
+                    <option value="enabled">Medical Isolation ON</option>
+                    <option value="bypassed">Isolation Bypassed (Sim)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label-row" for="leakageOverrideInput">
+                  <span>Simulated Stray Leakage / Baseline (&mu;A)</span>
+                  <span class="form-value-tag" id="leakageOverrideTag">45 &mu;A</span>
+                </label>
+                <input type="number" class="form-control" id="leakageOverrideInput" min="5" max="1000" step="5" value="45">
+                <input type="range" class="range-slider" id="leakageOverrideSlider" min="5" max="1000" step="5" value="45">
+              </div>
+
+              <div class="form-group" id="insulationGroup">
+                <label class="form-label-row" for="insulationSlider">
+                  <span>Simulated Insulation Integrity (%)</span>
+                  <span class="form-value-tag" id="insulationTag">96%</span>
+                </label>
+                <input type="range" class="range-slider" id="insulationSlider" min="15" max="100" step="1" value="96">
+              </div>
+
+              <div class="sim-action-row">
+                <button class="btn btn-cyan" id="startSimBtn" type="button">Start Simulation</button>
+                <button class="btn btn-danger" id="stopSimBtn" type="button">Stop</button>
+                <button class="btn btn-outline" id="resetSimBtn" type="button">Reset</button>
+              </div>
+
+              <hr style="border:none;border-top:1px solid var(--vl-border);margin:16px 0;">
+
+              <h4 style="margin-top:0;">Record Observation</h4>
+              <div class="form-group">
+                <label class="form-label-row" for="studentNoteInput">
+                  <span>Student Observation Note</span>
+                </label>
+                <textarea class="form-control" id="studentNoteInput" rows="2" placeholder="e.g., With Open Earth, enclosure leakage path activates through analyzer probe..."></textarea>
+              </div>
+              <button class="btn btn-primary" id="addObservationBtn" type="button" style="width:100%;">
+                + Add to Observation Table
+              </button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+              <div>
+                <h3 style="margin:0;">Observation Table</h3>
+                <p style="margin:3px 0 0;font-size:0.95rem;color:var(--vl-muted);">Save your simulated readings here so you can compare Normal and Fault results.</p>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-outline btn-sm" id="exportObsBtn" type="button">Export CSV</button>
+                <button class="btn btn-danger btn-sm" id="clearObsBtn" type="button">Clear Observations</button>
+              </div>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table" id="observationTable">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Test Name</th>
+                    <th>Input Parameters</th>
+                    <th>Simulated Measurement</th>
+                    <th>Result</th>
+                    <th>Student Observation</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="observationTbody">
+                  <tr id="obsEmptyRow">
+                    <td colspan="7" style="text-align:center;color:var(--vl-muted);padding:18px;">
+                      No observations recorded yet. Run a simulation and click "Add to Observation Table".
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. POSTTEST SECTION -->
+        <section id="sec-posttest" class="section-panel">
+          <div class="section-header">
+            <h2>Posttest <span class="section-pill">Evaluation Quiz (12 MCQs)</span></h2>
+            <button class="btn btn-primary" type="button" data-jump="references">Next: References &rarr;</button>
+          </div>
+          <div id="posttestContainer"></div>
+        </section>
+
+        <!-- 7. REFERENCES SECTION -->
+        <section id="sec-references" class="section-panel">
+          <div class="section-header">
+            <h2>References <span class="section-pill">Standards &amp; Textbooks</span></h2>
+            <button class="btn btn-primary" type="button" data-jump="feedback">Next: Feedback &rarr;</button>
+          </div>
+
+          <div class="card">
+            <h3>Books, Standards &amp; Official Resource Links</h3>
+            <div class="step-list">
+              <div class="step-card">
+                <div class="step-badge">1</div>
+                <div>
+                  <strong>IEC 60601-1: Medical Electrical Equipment &mdash; Part 1: Basic Safety and Essential Performance</strong>
+                  <p style="margin:4px 0 6px;color:#475569;font-size:0.98rem;">Main international standard that explains medical device safety classes (Class I, Class II) and patient lead types (B, BF, CF). <em>This simulator is only for learning and does not test compliance.</em></p>
+                  <a href="https://webstore.iec.ch/" target="_blank" rel="noopener noreferrer">Open IEC Webstore (IEC 60601-1) &rarr;</a>
+                </div>
+              </div>
+              <div class="step-card">
+                <div class="step-badge">2</div>
+                <div>
+                  <strong>IEC 62353: Recurrent Test and Test After Repair of Medical Equipment</strong>
+                  <p style="margin:4px 0 6px;color:#475569;font-size:0.98rem;">Standard used as a learning reference for routine hospital safety checks.</p>
+                  <a href="https://webstore.iec.ch/" target="_blank" rel="noopener noreferrer">Open IEC Webstore (IEC 62353) &rarr;</a>
+                </div>
+              </div>
+              <div class="step-card">
+                <div class="step-badge">3</div>
+                <div>
+                  <strong>Webster, John G. (Ed.). <em>Medical Instrumentation: Application and Design.</em> John Wiley &amp; Sons.</strong>
+                  <p style="margin:4px 0 6px;color:#475569;font-size:0.98rem;">Popular biomedical textbook explaining macroshock, microshock, leakage currents, and isolation circuits.</p>
+                  <a href="https://www.wiley.com/" target="_blank" rel="noopener noreferrer">Visit Wiley (Publisher Resource) &rarr;</a>
+                </div>
+              </div>
+              <div class="step-card">
+                <div class="step-badge">4</div>
+                <div>
+                  <strong>Khandpur, R. S. <em>Handbook of Biomedical Instrumentation.</em> McGraw Hill Education.</strong>
+                  <p style="margin:4px 0 6px;color:#475569;font-size:0.98rem;">Explains patient monitors, ECG isolation amplifiers, and hospital electrical safety in easy detail.</p>
+                  <a href="https://www.mheducation.com/" target="_blank" rel="noopener noreferrer">Visit McGraw Hill Education &rarr;</a>
+                </div>
+              </div>
+              <div class="step-card">
+                <div class="step-badge">5</div>
+                <div>
+                  <strong>Carr, Joseph J., &amp; Brown, John M. <em>Introduction to Biomedical Equipment Technology.</em> Pearson Education.</strong>
+                  <p style="margin:4px 0 6px;color:#475569;font-size:0.98rem;">Practical textbook on hospital equipment testing, ground continuity, and safety analyzers.</p>
+                  <a href="https://www.pearson.com/" target="_blank" rel="noopener noreferrer">Visit Pearson Education &rarr;</a>
+                </div>
+              </div>
+              <div class="step-card">
+                <div class="step-badge">6</div>
+                <div>
+                  <strong>World Health Organization (WHO). <em>Introduction to Medical Equipment Inventory Management &amp; Maintenance.</em></strong>
+                  <p style="margin:4px 0 6px;color:#475569;font-size:0.98rem;">WHO guide on safe hospital equipment inspection and preventive maintenance.</p>
+                  <a href="https://www.who.int/publications/i/item/9789241501392" target="_blank" rel="noopener noreferrer">Read WHO Official Publication &rarr;</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. FEEDBACK SECTION -->
+        <section id="sec-feedback" class="section-panel">
+          <div class="section-header">
+            <h2>Feedback <span class="section-pill">Student Evaluation</span></h2>
+          </div>
+
+          <div class="card">
+            <h3>Student Feedback Form</h3>
+            <p style="color:#475569;">Please share your feedback so we can make this Virtual Lab even better.</p>
+
+            <div class="validation-box" id="feedbackErrorBox" role="alert"></div>
+
+            <form id="feedbackForm" novalidate>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label-row" for="fbName"><span>Student Name *</span></label>
+                  <input type="text" class="form-control" id="fbName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label-row" for="fbEmail"><span>Email (Optional)</span></label>
+                  <input type="email" class="form-control" id="fbEmail" placeholder="student@university.edu">
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="form-group">
+                  <label class="form-label-row" for="fbRating"><span>Experiment Rating *</span></label>
+                  <select class="form-control" id="fbRating" required>
+                    <option value="">Select rating</option>
+                    <option value="5">5 &mdash; Excellent</option>
+                    <option value="4">4 &mdash; Very Good</option>
+                    <option value="3">3 &mdash; Good</option>
+                    <option value="2">2 &mdash; Fair</option>
+                    <option value="1">1 &mdash; Needs Improvement</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label-row" for="fbContent"><span>Content Quality *</span></label>
+                  <select class="form-control" id="fbContent" required>
+                    <option value="">Select quality</option>
+                    <option value="Clear and Comprehensive">Clear and Comprehensive</option>
+                    <option value="Helpful">Helpful</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="Needs More Detail">Needs More Detail</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label-row" for="fbSimExp"><span>3D Simulation Experience *</span></label>
+                  <select class="form-control" id="fbSimExp" required>
+                    <option value="">Select experience</option>
+                    <option value="Smooth & Interactive">Smooth &amp; Interactive</option>
+                    <option value="Informative">Informative</option>
+                    <option value="Average">Average</option>
+                    <option value="Challenging">Challenging</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label-row" for="fbSuggestions"><span>Suggestions / Comments</span></label>
+                <textarea class="form-control" id="fbSuggestions" rows="3" placeholder="Any suggestions for additional patient monitor parameters or fault scenarios..."></textarea>
+              </div>
+
+              <button class="btn btn-primary" type="submit">Submit Feedback</button>
+            </form>
+
+            <div class="feedback-success" id="feedbackSuccessBox">
+              <strong>Thank you! Feedback submitted successfully.</strong>
+              <p id="feedbackSummaryText" style="margin:6px 0 0;"></p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="lab-footer">
+        <strong>Disclaimer:</strong> This application is an educational 3D simulation. It does not measure real electrical leakage current, connect to medical equipment, certify patient monitors, or establish compliance with medical electrical safety standards. Actual testing requires appropriate calibrated test equipment, applicable standards, and trained personnel. Never connect experimental or non-certified circuits directly to mains power or a human subject.
+      </footer>
+    </div>
+  </div>
+
+  <!-- Safety Disclaimer Modal -->
+  <div class="modal-backdrop" id="disclaimerModal" role="dialog" aria-modal="true" aria-labelledby="disclaimerModalTitle">
+    <div class="modal-dialog">
+      <h3 id="disclaimerModalTitle" style="color:var(--vl-navy);margin-top:0;">Educational Safety Disclaimer</h3>
+      <p style="color:#334155;line-height:1.65;">
+        This application is an educational 3D simulation. It does not measure real electrical leakage current, connect to medical equipment, certify patient monitors, or establish compliance with medical electrical safety standards. Actual testing requires appropriate calibrated test equipment, applicable standards, and trained personnel. Never connect experimental or non-certified circuits directly to mains power or a human subject.
+      </p>
+      <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+        <button class="btn btn-primary" id="closeDisclaimerBtn" type="button">I Understand</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report a Bug Modal -->
+  <div class="modal-backdrop" id="bugModal" role="dialog" aria-modal="true" aria-labelledby="bugModalTitle">
+    <div class="modal-dialog">
+      <h3 id="bugModalTitle" style="color:var(--vl-navy);margin-top:0;">Report an Issue</h3>
+      <form id="bugReportForm">
+        <div class="form-group">
+          <label class="form-label-row" for="bugSectionSelect"><span>Section</span></label>
+          <select class="form-control" id="bugSectionSelect">
+            <option value="Simulation">3D Simulation</option>
+            <option value="Pretest / Posttest">Pretest / Posttest</option>
+            <option value="Theory / Procedure">Theory / Procedure</option>
+            <option value="UI / Layout">UI / Layout</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label-row" for="bugDescInput"><span>Issue Description *</span></label>
+          <textarea class="form-control" id="bugDescInput" rows="3" placeholder="Describe the issue you noticed..." required></textarea>
+        </div>
+        <div id="bugSuccessMsg" class="feedback-success" style="margin-bottom:12px;">Issue logged locally for review. Thank you!</div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button class="btn btn-outline" id="closeBugBtn" type="button">Close</button>
+          <button class="btn btn-primary" type="submit">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Vendor Scripts (Local Offline-Safe) -->
+  <script src="./js/vendor/three.min.js"></script>
+  <script src="./js/vendor/OrbitControls.js"></script>
+  <script src="./js/vendor/chart.umd.min.js"></script>
+
+  <!-- Application Modules -->
+  <script src="./js/quiz-data.js"></script>
+  <script src="./js/sim-engine.js"></script>
+  <script src="./js/lab3d.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
